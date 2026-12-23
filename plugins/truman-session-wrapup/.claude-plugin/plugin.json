@@ -1,0 +1,5 @@
+{
+  "name": "truman-session-wrapup",
+  "version": "0.1.0",
+  "description": "Takes stock of the current session: core task, side tasks, shifts of focus, progress and what is left, and whether the session can end."
+}

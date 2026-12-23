@@ -1,11 +1,18 @@
 {
   "name": "truman-skills",
-  "owner": { "name": "TrumanGao" },
+  "owner": {
+    "name": "TrumanGao"
+  },
   "plugins": [
     {
       "name": "context-governance",
       "source": "./plugins/context-governance",
       "description": "Governs the instruction surface of long-lived AI-agent projects (CLAUDE.md, rules, skills, memory) so context stays lean without losing behavior or project knowledge."
+    },
+    {
+      "name": "truman-session-wrapup",
+      "source": "./plugins/truman-session-wrapup",
+      "description": "Takes stock of the current session: core task, side tasks, shifts of focus, progress and what is left, and whether the session can end."
     }
   ]
 }
