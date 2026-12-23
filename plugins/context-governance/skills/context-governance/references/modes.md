@@ -41,3 +41,7 @@ Walk the proposed rule through these checks in order; stop at the first hit and 
 3. Passing cases → delete those rules permanently. Failing cases → restore rules one at a time until the case passes; keep only those.
 4. Re-check skill granularity: steps the new model does reliably in one go can be collapsed.
 5. Record the model version and outcome in CHANGELOG.
+
+## Mode 4 — Health check
+
+Run the scan, measure if possible (SKILL.md Step 2), report the inventory table and the always-loaded total, and stop. No files are changed, so no conservation check or regression run.

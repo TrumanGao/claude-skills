@@ -175,6 +175,9 @@ def analyze(p, kind, root):
         info["description_chars"] = len(desc)
         info["_desc"] = desc
         info["desc_tokens"] = est_tokens(desc) + est_tokens(str(info["skill_name"]))
+        if str(fm.get("disable-model-invocation", "")).strip().lower() == "true":
+            info["desc_tokens"] = 0  # manual-only skill: its description is not loaded into context
+            info["manual_only"] = True
         if not desc:
             info["flags"].append("missing description")
         elif len(desc) < 60:

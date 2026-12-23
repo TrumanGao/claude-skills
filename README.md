@@ -17,7 +17,9 @@
 /plugin install context-governance@truman-skills
 ```
 
-复制方式：把 `plugins/<名字>/skills/<名字>/` 整个目录复制到项目的 `.claude/skills/` 或 `~/.claude/skills/`。
+占位引用（推荐，每次都用最新版）：把 `stubs/<名字>/SKILL.md` 复制到项目的 `.claude/skills/<名字>/SKILL.md`。调用时它从本仓取最新版执行，以后只改本仓一处。实测云端新会话不会按项目设置自动安装插件，所以云端用这种方式。
+
+复制方式：把 `plugins/<名字>/skills/<名字>/` 整个目录复制到项目的 `.claude/skills/` 或 `~/.claude/skills/`；之后不会自动更新。
 
 ## 维护
 
