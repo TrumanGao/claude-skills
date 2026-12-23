@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "truman-skills": {
+      "source": { "source": "github", "repo": "TrumanGao/claude-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "context-governance@truman-skills": true
+  }
+}
