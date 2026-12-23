@@ -33,6 +33,8 @@ paths:
 ```
 One file per module/concern. A rules file without `paths:` is always loaded — treat it as L0 and count it against the L0 budget.
 
+A path-scoped rule loads only when a matching file is read with the Read tool; a file reached another way (e.g. `cat` in a shell) does not load it. Before moving a rule here, add a regression case that reaches the file the way the agent normally does.
+
 ## L2 — task-scoped (skills)
 Use for procedures: release process, migration recipe, incident runbook, code-review checklist. Description must state *what* and *when* concretely; body ≤ 500 lines; long material in `references/` with an explicit "read X when Y" pointer.
 

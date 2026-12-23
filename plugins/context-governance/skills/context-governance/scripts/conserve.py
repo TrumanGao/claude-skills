@@ -14,6 +14,7 @@ outside the instruction files (protected material: docs, code, scripts and hooks
 under .claude/) was deleted, changed while renamed, or modified with removed lines.
 Files of protected material may only receive additions or be moved whole.
 approved.txt: one line per approved deletion or rewording (the original line text).
+Skill and subagent descriptions in frontmatter are snapshotted like rule lines (they load in every session).
 Files under .claude/governance/ (snapshot, approved list, audits) are not searched: they hold
 copies of the original lines, so every deleted line would be "found" there.
 """
@@ -29,6 +30,7 @@ MIN_CHARS = 8
 
 def norm(s):
     s = s.strip()
+    s = re.sub(r"^description:\s*", "", s)   # a description line counts by its value
     s = re.sub(r"^(?:[-*+>]|\d+[.)]|#+)\s+", "", s)   # list/heading/quote markers
     s = re.sub(r"\s+", " ", s)
     return s.strip(" *_`").lower()
@@ -82,11 +84,21 @@ def snapshot(root, out):
     for p in walk(root, lambda p: is_instruction(p, root)):
         text = p.read_text(encoding="utf-8", errors="replace")
         in_fm = text.startswith("---")
+        in_desc = False
         for i, line in enumerate(text.splitlines(), 1):
             if in_fm:
                 if i > 1 and line.strip() == "---":
                     in_fm = False
-                continue
+                    continue
+                # The description loads in every session, so it is checked like a rule line;
+                # other frontmatter keys are not.
+                if line.startswith("description:"):
+                    in_desc = True
+                    line = line[len("description:"):]
+                elif not (in_desc and line[:1] in (" ", "\t")):
+                    in_desc = False
+                if not in_desc or line.strip() in ("", ">", ">-", "|", "|-", ">+", "|+"):
+                    continue
             n = norm(line)
             if len(n) >= MIN_CHARS:
                 units.append({"file": p.relative_to(root).as_posix(), "line": i,

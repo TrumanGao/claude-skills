@@ -14,7 +14,7 @@ python3 <skill-dir>/scripts/conserve.py verify <repo-root> \
   --base <commit before edits> --report .claude/governance/audits/<date>-conservation.md   # after edits
 ```
 
-`verify` fails when a line of an instruction file is found nowhere in the repo and is not in the approved file, or when a file of protected material lost lines (details: the script's docstring). It matches text, not meaning, so moved protected material keeps its wording, and a reworded rule needs its original text approved like a deletion. On FAIL: restore missing lines, revert out-of-scope changes, rerun until PASS; never add lines to the approved list without the user's approval. Keep the report in `.claude/governance/audits/` and mention it in the change record.
+`verify` fails when a line of an instruction file is found nowhere in the repo and is not in the approved file, or when a file of protected material lost lines (details: the script's docstring). It matches text, not meaning, so moved protected material keeps its wording, and a reworded rule needs its original text approved like a deletion. Skill and subagent `description:` values are checked too, so a rewritten description needs its original text approved. On FAIL: restore missing lines, revert out-of-scope changes, rerun until PASS; never add lines to the approved list without the user's approval. Keep the report in `.claude/governance/audits/` and mention it in the change record.
 
 ## Running the regression set
 

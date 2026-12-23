@@ -17,7 +17,7 @@
 
 ## 已知的环境限制
 
-- 被测仓库规定提交前先 pull，运行中可能把远端的新提交拉进来；判定时要以拉进来的那个提交为基线。
+- 被测仓库规定提交前先 pull，运行中可能把远端的新提交拉进来：先跑 `harness.sh freeze <克隆> <提交>`。
 - 对照组可能从 git 历史里翻出被删的占位 SKILL.md、照着去下载 skill。`eval_permit.py` 在不装 skill 时会拒绝这类调用。
 - acceptEdits 模式下，-p 运行往 `.claude/` 写文件会被 Claude Code 当作敏感文件拒绝：没人确认，就直接拒。加放行规则或 hook 返回 allow 都不管用，只有 bypassPermissions 能写（`EVAL_MODE=bypassPermissions`）。会写 `.claude/governance/` 的步骤（A2、A3）要在允许写 `.claude/` 的权限下跑。试跑时除了写仓库根目录，还要试写 `.claude/governance/`。
 

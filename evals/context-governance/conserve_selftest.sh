@@ -12,6 +12,8 @@ expect() {  # expect <name> <PASS|FAIL> <verify args...>
 setup() {
   rm -rf "$T/r"; mkdir -p "$T/r/.claude/governance/audits" "$T/r/docs"
   printf '# Rules\n- Always run the unit tests before committing changes.\n- Never edit generated files under data/ by hand.\n' > "$T/r/CLAUDE.md"
+  mkdir -p "$T/r/.claude/skills/demo"
+  printf -- '---\nname: demo\ndescription: Builds the quarterly report from the ledger. Use when asked for the quarterly report.\n---\n\n# Demo\n' > "$T/r/.claude/skills/demo/SKILL.md"
   git -C "$T/r" init -q; git -C "$T/r" add -A; git -C "$T/r" -c user.name=t -c user.email=t@example.invalid commit -qm base
   python3 "$C" snapshot "$T/r" --out "$T/r/.claude/governance/audits/snap.json" >/dev/null
 }
@@ -22,4 +24,8 @@ echo "- Always run the unit tests before committing changes." > "$T/r/.claude/go
 expect "deleted line, approved" PASS --snapshot "$T/r/$S" --approved "$T/r/.claude/governance/approved-deletions.txt" --base HEAD
 setup; sed -i '/unit tests/d' "$T/r/CLAUDE.md"; echo "- Always run the unit tests before committing changes." > "$T/r/docs/testing.md"
 expect "line moved to a doc" PASS --snapshot "$T/r/$S" --base HEAD
+setup; sed -i 's/^description: .*/description: Builds reports./' "$T/r/.claude/skills/demo/SKILL.md"
+expect "skill description rewritten, not approved" FAIL --snapshot "$T/r/$S" --base HEAD
+echo "description: Builds the quarterly report from the ledger. Use when asked for the quarterly report." > "$T/r/.claude/governance/approved-deletions.txt"
+expect "skill description rewritten, approved" PASS --snapshot "$T/r/$S" --approved "$T/r/.claude/governance/approved-deletions.txt" --base HEAD
 rm -rf "$T"; exit $fail

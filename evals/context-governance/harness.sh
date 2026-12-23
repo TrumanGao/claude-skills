@@ -2,6 +2,7 @@
 # 评测脚手架：在被测仓库克隆旁边建 worktree / 无历史仓库，装入本仓 skill，关掉有副作用的 hook，用新开的 claude -p 跑。
 # 权限：默认 acceptEdits；要写 .claude/ 的步骤用 EVAL_MODE=bypassPermissions（acceptEdits 下 .claude/ 是受保护路径，写入必须有人确认）。两种都加 eval_permit.py 这个 PreToolUse hook（放行 worktree 内的写入和 shell，拒绝 git push、claude 和 worktree 外的写入）。
 # 用法：
+#   harness.sh freeze <clone> <commit>     先做一次：origin 指向只含所测提交的本地裸仓库，运行中 pull 拉不到新提交
 #   harness.sh setup  <name> <clone> <commit> [skill|noskill|nohistory]
 #   harness.sh run    <name> <prompt> [resume-session-id]
 # 运行目录：<clone 的父目录>/cg-eval-<name>；日志：<clone 的父目录>/cg-eval-logs/<name>/
@@ -26,6 +27,14 @@ for ev, groups in list(s.get("hooks", {}).items()):
     else: del s["hooks"][ev]
 json.dump(s, open(p, "w"), ensure_ascii=False, indent=2)
 PY
+}
+
+freeze() {
+  local clone=$1 commit=$2 bare="$PARENT/$(basename "$1")-frozen.git"
+  [ -d "$bare" ] || git init -q --bare "$bare"
+  git -C "$clone" push -q -f "$bare" "$commit:refs/heads/main"
+  git -C "$clone" config remote.origin.url "$bare"
+  git -C "$clone" config remote.origin.pushurl /nonexistent/push-disabled-in-eval
 }
 
 setup() {
