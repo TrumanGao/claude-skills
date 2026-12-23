@@ -1,6 +1,6 @@
 # claude-skills
 
-Truman 自己的 skill 源仓库，按 Claude Code 插件市场（plugin marketplace）的结构组织，参照 anthropics/skills。
+个人 skill 源仓库，按 Claude Code 插件市场（plugin marketplace）的结构组织，参照 anthropics/skills。
 
 ## 结构
 
