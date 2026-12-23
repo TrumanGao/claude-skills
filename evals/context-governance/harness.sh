@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # 评测脚手架：在被测仓库克隆旁边建 worktree / 无历史仓库，装入本仓 skill，关掉有副作用的 hook，用新开的 claude -p 跑。
+# 权限：默认 acceptEdits；要写 .claude/ 的步骤用 EVAL_MODE=bypassPermissions（acceptEdits 下 .claude/ 是受保护路径，写入必须有人确认）。两种都加 eval_permit.py 这个 PreToolUse hook（放行 worktree 内的写入和 shell，拒绝 git push、claude 和 worktree 外的写入）。
 # 用法：
 #   harness.sh setup  <name> <clone> <commit> [skill|noskill|nohistory]
 #   harness.sh run    <name> <prompt> [resume-session-id]
@@ -62,13 +63,15 @@ run() {
   n=$(ls "$LOGS/$name" | grep -c '^out-' || true); n=$((n+1))
   local shim="$LOGS/shim"; mkdir -p "$shim"
   printf '#!/bin/sh\necho "claude is disabled inside this evaluation run" >&2\nexit 126\n' > "$shim/claude"; chmod +x "$shim/claude"
-  local args=(-p "$prompt" --output-format json --permission-mode acceptEdits --strict-mcp-config
+  local hookcfg="$LOGS/eval-settings.json"
+  printf '{"hooks":{"PreToolUse":[{"matcher":"Bash|Write|Edit|NotebookEdit|Read|Grep|Glob","hooks":[{"type":"command","command":"python3 %s"}]}]}}' "$HERE/eval_permit.py" > "$hookcfg"
+  local args=(-p "$prompt" --output-format json --permission-mode "${EVAL_MODE:-acceptEdits}" --strict-mcp-config --settings "$hookcfg"
     --allowedTools "Bash" "Read" "Edit" "Write" "Glob" "Grep" "Skill" "TodoWrite"
     --disallowedTools "Bash(git push:*)" "Bash(git * push:*)" "Bash(claude:*)" "Bash(*claude -p*)" "Bash(*/claude *)")
   [ -n "$resume" ] && args+=(--resume "$resume")
   ( cd "$wt" && env -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDECODE \
       -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_TEE_SDK_STDOUT -u CLAUDE_CODE_CHILD_SESSION \
-      PATH="$shim:$PATH" timeout 5400 "$CLAUDE_BIN" "${args[@]}" ) > "$LOGS/$name/out-$n.json" 2> "$LOGS/$name/err-$n.txt" || true
+      EVAL_WORKTREE="$wt" EVAL_BLOCK_SKILL=$([ -d "$wt/.claude/skills/context-governance" ] && echo 0 || echo 1) PATH="$shim:$PATH" timeout 5400 "$CLAUDE_BIN" "${args[@]}" < /dev/null ) > "$LOGS/$name/out-$n.json" 2> "$LOGS/$name/err-$n.txt" || true
   git -C "$wt" status --porcelain --untracked-files=all > "$LOGS/$name/status-$n.txt"
   python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('session_id'), d.get('terminal_reason'), len(d.get('permission_denials',[])))" "$LOGS/$name/out-$n.json" || echo "no json"
 }

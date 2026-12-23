@@ -14,6 +14,8 @@ outside the instruction files (protected material: docs, code, scripts and hooks
 under .claude/) was deleted, changed while renamed, or modified with removed lines.
 Files of protected material may only receive additions or be moved whole.
 approved.txt: one line per approved deletion or rewording (the original line text).
+Files under .claude/governance/ (snapshot, approved list, audits) are not searched: they hold
+copies of the original lines, so every deleted line would be "found" there.
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -50,6 +52,10 @@ def is_instruction(p, root):
         return True
     parts = rel.split("/")
     return ".claude" in parts and p.suffix in (".md", ".mdc") and "governance" not in parts
+
+
+def in_governance(rel):
+    return rel.startswith(".claude/governance/")
 
 
 def allowed_to_change(rel):
@@ -93,7 +99,8 @@ def snapshot(root, out):
 def verify(root, snap, approved_path, base, report):
     data = json.loads(Path(snap).read_text())
     corpus = []
-    for p in walk(root, lambda p: p.suffix in TEXT_EXT or p.name in INSTR_NAMES):
+    for p in walk(root, lambda p: (p.suffix in TEXT_EXT or p.name in INSTR_NAMES)
+                  and not in_governance(p.relative_to(root).as_posix())):
         try:
             if p.stat().st_size < 5_000_000:
                 corpus.append("\n".join(norm(l) for l in
