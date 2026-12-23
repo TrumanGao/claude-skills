@@ -1,0 +1,11 @@
+{
+  "name": "truman-skills",
+  "owner": { "name": "TrumanGao" },
+  "plugins": [
+    {
+      "name": "context-governance",
+      "source": "./plugins/context-governance",
+      "description": "Governs the instruction surface of long-lived AI-agent projects (CLAUDE.md, rules, skills, memory) so context stays lean without losing behavior or project knowledge."
+    }
+  ]
+}
