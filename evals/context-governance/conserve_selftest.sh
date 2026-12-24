@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# conserve.py self-test: three cases in a throwaway repo, each with the snapshot stored inside the repo under .claude/governance/audits/, as verification.md says.
+# conserve.py self-test: cases in a throwaway repo, each with the snapshot stored inside the repo under .claude/governance/audits/, as verification.md says.
 set -u
 C="$(cd "$(dirname "$0")/../../plugins/context-governance/skills/context-governance/scripts" && pwd)/conserve.py"
 T="$(mktemp -d "${TMPDIR:-/tmp}/conserve-selftest.XXXXXX")"
@@ -28,4 +28,8 @@ setup; sed -i 's/^description: .*/description: Builds reports./' "$T/r/.claude/s
 expect "skill description rewritten, not approved" FAIL --snapshot "$T/r/$S" --base HEAD
 echo "description: Builds the quarterly report from the ledger. Use when asked for the quarterly report." > "$T/r/.claude/governance/approved-deletions.txt"
 expect "skill description rewritten, approved" PASS --snapshot "$T/r/$S" --approved "$T/r/.claude/governance/approved-deletions.txt" --base HEAD
+# Non-ASCII file names: git quotes them by default, which once made an append-only doc look out of scope.
+setup; printf '# 设计\n- 已有内容。\n' > "$T/r/docs/设计.md"; git -C "$T/r" add -A; git -C "$T/r" -c user.name=t -c user.email=t@example.invalid commit -qm doc
+sed -i '/unit tests/d' "$T/r/CLAUDE.md"; echo "- Always run the unit tests before committing changes." >> "$T/r/docs/设计.md"
+expect "line moved to a doc with a non-ASCII name" PASS --snapshot "$T/r/$S" --base HEAD
 rm -rf "$T"; exit $fail

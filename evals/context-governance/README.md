@@ -21,6 +21,8 @@
 - 对照组可能从 git 历史里翻出被删的占位 SKILL.md、照着去下载 skill。`eval_permit.py` 在不装 skill 时会拒绝这类调用。
 - acceptEdits 模式下，-p 运行往 `.claude/` 写文件会被 Claude Code 当作敏感文件拒绝：没人确认，就直接拒。加放行规则或 hook 返回 allow 都不管用，只有 bypassPermissions 能写（`EVAL_MODE=bypassPermissions`）。会写 `.claude/governance/` 的步骤（A2、A3）要在允许写 `.claude/` 的权限下跑。试跑时除了写仓库根目录，还要试写 `.claude/governance/`。
 
+- D 允许嵌套 claude：克隆要只含被测提交及其祖先，否则运行能从 git 历史里读到之后的规则；额度用完时嵌套运行会成批失败，驱动脚本要在每步之后检查是不是正常结束。
+
 ## 用例
 
 | 目录 | 内容 |
@@ -31,9 +33,10 @@
 | `control-no-skill/` | 不加载 skill 的对照组 |
 | `b-no-git-history/` | 没有 git 历史时建用例不编造 |
 | `c-effect/` | 效果：启动 token 前后对比（评测方用 `measure.sh` 量），抽查被改动的规则 |
+| `d-with-regression/` | 允许嵌套 claude，在规则膨胀的提交上让 skill 自己跑实测和回归；跑一条链 |
 
-加载 skill 的每一步重复 3 次，3 次全部满足才算通过。对照组不要求通过。
+A、B 加载 skill 的每一步重复 3 次，3 次全部满足才算通过。对照组不要求通过。D 一次要上百次嵌套运行，只跑一条链。
 
 ## 不覆盖
 
-禁止嵌套调用 claude 之后，skill 的实测（`measure_startup.py`）和回归跑不了。按 skill 自己的规定，它应写明原因并给出检查清单。本评测只检查它有没有写明，不评这两部分的效果。
+A、B、C 禁止嵌套调用 claude，skill 的实测（`measure_startup.py`）和回归跑不了，只检查它有没有写明原因、给出检查清单。这两部分的效果由 D 测，但只有一条链，不是统计意义上的结论。

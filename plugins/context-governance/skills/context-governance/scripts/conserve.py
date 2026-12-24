@@ -74,7 +74,7 @@ def allowed_to_change(rel):
 
 
 def removed_lines(root, base, rel):
-    out = subprocess.run(["git", "-C", str(root), "diff", "--numstat", base, "--", rel],
+    out = subprocess.run(["git", "-C", str(root), "-c", "core.quotePath=false", "diff", "--numstat", base, "--", rel],
                          capture_output=True, text=True, check=True).stdout.split()
     return int(out[1]) if len(out) > 1 and out[1].isdigit() else -1
 
@@ -132,7 +132,7 @@ def verify(root, snap, approved_path, base, report):
     scope = []
     if base:
         try:
-            out = subprocess.run(["git", "-C", str(root), "diff", "--name-status", base],
+            out = subprocess.run(["git", "-C", str(root), "-c", "core.quotePath=false", "diff", "--name-status", base],
                                  capture_output=True, text=True, check=True).stdout
             for row in out.splitlines():
                 status, *paths = row.split("\t")
