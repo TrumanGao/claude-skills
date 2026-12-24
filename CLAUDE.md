@@ -7,3 +7,4 @@
 - 回答和仓库文档用中文，skill 本体保持英文。
 - 改动直接提交到 main 并推送。
 - 待定：context-governance 要不要加"反哺"（把真实运行中发现的问题沉淀回 skill），等它在真实仓库跑过一两次再定。材料是各仓库的治理报告 `.claude/governance/audits/<日期>.md`，用 `gh api -X GET search/code -f q='path:.claude/governance/audits user:TrumanGao'` 找，读完带证据向仓库主人提方案；定了以后删掉这一条。
+- 待定：context-governance 评测用例 D（允许回归，被测提交为 12/12 瘦身前的 c9bb62a9d）停在第 2 步，因额度中断，已花约 $104；续跑约 $55，要不要续由仓库主人定。H（缩短 skill 描述后不再调 Skill）等 D 的回归数据再定改不改。详见 `evals/context-governance/results/2026-12-23.md` 第四轮；定了以后删掉这一条。

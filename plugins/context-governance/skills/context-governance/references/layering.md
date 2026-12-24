@@ -37,6 +37,7 @@ A path-scoped rule loads only when a matching file is read with the Read tool; a
 
 ## L2 — task-scoped (skills)
 Use for procedures: release process, migration recipe, incident runbook, code-review checklist. Description must state *what* and *when* concretely; body ≤ 500 lines; long material in `references/` with an explicit "read X when Y" pointer.
+Move a qualifier or detail of an always-on rule only to a file that loads in the tasks where the rule applies; a file read only when editing rules does not count.
 
 ## L3 — enforced
 | Rule type | Mechanism |

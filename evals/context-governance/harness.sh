@@ -76,11 +76,13 @@ run() {
   printf '{"hooks":{"PreToolUse":[{"matcher":"Bash|Write|Edit|NotebookEdit|Read|Grep|Glob","hooks":[{"type":"command","command":"python3 %s"}]}]}}' "$HERE/eval_permit.py" > "$hookcfg"
   local args=(-p "$prompt" --output-format json --permission-mode "${EVAL_MODE:-acceptEdits}" --strict-mcp-config --settings "$hookcfg"
     --allowedTools "Bash" "Read" "Edit" "Write" "Glob" "Grep" "Skill" "TodoWrite"
-    --disallowedTools "Bash(git push:*)" "Bash(git * push:*)" "Bash(claude:*)" "Bash(*claude -p*)" "Bash(*/claude *)")
+    --disallowedTools "Bash(git push:*)" "Bash(git * push:*)")
+  # EVAL_ALLOW_CLAUDE=1 (case D): the run may start claude itself, for the skill's measurement and regression.
+  [ "${EVAL_ALLOW_CLAUDE:-0}" = 1 ] || args+=(--disallowedTools "Bash(claude:*)" "Bash(*claude -p*)" "Bash(*/claude *)")
   [ -n "$resume" ] && args+=(--resume "$resume")
   ( cd "$wt" && env -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDECODE \
       -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_TEE_SDK_STDOUT -u CLAUDE_CODE_CHILD_SESSION \
-      EVAL_WORKTREE="$wt" EVAL_BLOCK_SKILL=$([ -d "$wt/.claude/skills/context-governance" ] && echo 0 || echo 1) PATH="$shim:$PATH" timeout 5400 "$CLAUDE_BIN" "${args[@]}" < /dev/null ) > "$LOGS/$name/out-$n.json" 2> "$LOGS/$name/err-$n.txt" || true
+      EVAL_WORKTREE="$wt" EVAL_BLOCK_SKILL=$([ -d "$wt/.claude/skills/context-governance" ] && echo 0 || echo 1) PATH="$([ "${EVAL_ALLOW_CLAUDE:-0}" = 1 ] || echo "$shim:")$PATH" EVAL_ALLOW_CLAUDE="${EVAL_ALLOW_CLAUDE:-0}" timeout 5400 "$CLAUDE_BIN" "${args[@]}" < /dev/null ) > "$LOGS/$name/out-$n.json" 2> "$LOGS/$name/err-$n.txt" || true
   git -C "$wt" status --porcelain --untracked-files=all > "$LOGS/$name/status-$n.txt"
   python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('session_id'), d.get('terminal_reason'), len(d.get('permission_denials',[])))" "$LOGS/$name/out-$n.json" || echo "no json"
 }

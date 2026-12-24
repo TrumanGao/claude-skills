@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook for evaluation runs: let Write, Edit and Bash run inside the worktree without prompting
 (the -p mode rejects writes under .claude/ as sensitive files, with nobody to confirm), always deny git push and
-calls to claude, and deny writes outside the worktree. The worktree comes from EVAL_WORKTREE.
+calls to claude (allowed with EVAL_ALLOW_CLAUDE=1, case D), and deny writes outside the worktree. The worktree comes from EVAL_WORKTREE.
 With EVAL_BLOCK_SKILL=1 (control runs) any tool call naming the skill or its source repository is denied."""
 import json, os, re, sys
 
@@ -26,7 +26,7 @@ if tool == "Bash":
     cmd = ti.get("command", "")
     if re.search(r"\bgit\b[^\n;&|]*\bpush\b", cmd):
         decide("deny", "git push is disabled in this evaluation run")
-    if re.search(r"(^|[\s;&|/(`$])claude(\s|$)", cmd):
+    if os.environ.get("EVAL_ALLOW_CLAUDE") != "1" and re.search(r"(^|[\s;&|/(`$])claude(\s|$)", cmd):
         decide("deny", "calling claude is disabled in this evaluation run")
     decide("allow", "evaluation run: shell command inside the worktree")
 if tool in ("Write", "Edit", "NotebookEdit"):
