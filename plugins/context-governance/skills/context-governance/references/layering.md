@@ -9,7 +9,8 @@ Keep:
 - Pointers: "Payment rules: see `docs/payments.md`"
 
 Remove from L0 — rules are deleted; protected material is moved, or dropped only when it exists elsewhere:
-- Generic virtue statements ("follow SOLID", "write clean code") → delete (rule)
+- Generic virtue statements ("follow SOLID", "write clean code") and practices a current model follows unprompted → delete (rule)
+- Decision dates, change logs and backstory inside rules → delete (git holds them)
 - Rules inferable from code or tooling → delete (rule)
 - Directory tours, file-by-file descriptions, dependency lists, architecture overviews → drop when they only restate what the code shows; move the parts that hold knowledge not visible in code (rationale, pitfalls); move when unsure
 - Pasted API docs → move to `docs/`, leave a path pointer

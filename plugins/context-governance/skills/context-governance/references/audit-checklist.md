@@ -3,6 +3,9 @@
 ## Per line (L0, L1)
 - [ ] Rule or protected material? Protected material → move verbatim, or drop only if derivable from code or duplicated elsewhere; outdated → report
 - [ ] Deletion test: would removing it cause mistakes?
+- [ ] Default behavior? A current model does it unprompted → delete
+- [ ] Shorter or mergeable? Same constraint in fewer words, or one line with another on the same topic → reword/merge, keeping every condition and exception
+- [ ] Revision history (decision dates, who decided, how it changed, backstory)? → cut; git holds it
 - [ ] Inferable from code? → delete
 - [ ] Path- or task-specific? → move to L1/L2
 - [ ] Mechanically enforceable? → enforce-instead

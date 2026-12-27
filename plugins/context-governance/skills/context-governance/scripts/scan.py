@@ -13,6 +13,8 @@ SKIP_DIRS = {".git", "node_modules", "dist", "build", "out", "vendor", ".venv",
 L0_NAMES = {"CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "GEMINI.md", ".cursorrules",
             ".windsurfrules"}
 CLAUDE_MD_MAX = 200
+# ~200 short lines; long lines (common in CJK files) pass the line limit while loading far more.
+CLAUDE_MD_MAX_TOKENS = 2500
 SKILL_MAX_LINES = 500
 SKILL_MAX_TOKENS = 5000
 EMPH_RE = re.compile(r"\b(IMPORTANT|MUST|NEVER|ALWAYS|CRITICAL|YOU MUST)\b")
@@ -145,6 +147,8 @@ def analyze(p, kind, root):
         return info
     if kind == "L0" and len(lines) > CLAUDE_MD_MAX:
         info["flags"].append(f"over {CLAUDE_MD_MAX} lines")
+    if kind in ("L0", "rule") and info.get("tokens", 0) > CLAUDE_MD_MAX_TOKENS:
+        info["flags"].append(f"over ~{CLAUDE_MD_MAX_TOKENS} tokens")
     if kind == "rule":
         paths = fm.get("paths") or fm.get("globs")
         if not paths:

@@ -5,6 +5,7 @@
 | CLAUDE.md per file | ≤ 200 lines | Claude Code docs, best practices: https://code.claude.com/docs/en/best-practices |
 | What to trim | Cut what Claude can derive from the codebase (directory layouts, dependency lists, architecture overviews); keep pitfalls, rationale, and conventions that differ from tool defaults. Remove outdated or conflicting instructions; trim what isn't needed in every session | `/doctor` checkup and "My CLAUDE.md is too large": https://code.claude.com/docs/en/memory |
 | Size warning | `/status` warns when a CLAUDE.md, rules file or `@path` import loaded at session start is too large: from 40,000 characters per file with a 200K context window, plus a combined limit | same |
+| CLAUDE.md per file, tokens | scan flags > ~2,500 estimated tokens (this skill's own heuristic: ~200 typical lines; long lines, common in CJK text, pass the line limit while loading far more) | derived from the 200-line guidance above |
 | Over 200 lines | Move instructions to `.claude/rules/` with `paths:` frontmatter, or to skills. `@path` imports do NOT reduce cost (imported files load with the importer) | https://code.claude.com/docs/en/memory |
 | Imports | `@path` syntax, relative to the importing file, recursive up to 4 hops; ignored inside code spans/fences | same |
 | Loading | Launch dir + parents load at launch; subdirectory CLAUDE.md on demand | same |
