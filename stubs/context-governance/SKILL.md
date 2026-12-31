@@ -15,3 +15,5 @@ This file only points to the real skill, so every run uses its latest version. D
    ```
 2. Read `$HOME/.cache/claude-skills/plugins/context-governance/skills/context-governance/SKILL.md` and follow it as the skill for this request. Its `<skill-dir>` is that folder; the project it works on is the current repository. Request: $ARGUMENTS
 3. If the fetch fails, say so and stop; do not run from memory or from an older copy.
+
+To change this skill, edit it in https://github.com/TrumanGao/claude-skills after reading that repository's `CLAUDE.md` (what a skill may contain, how projects install it). Never edit this file or paste the skill's text into this project.
