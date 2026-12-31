@@ -22,10 +22,6 @@ stub 由 `stubs/make_stub.py` 按 `stubs/TEMPLATE.md` 生成：名字、描述�
 
 ## 维护
 
-改本仓的 skill 时不受装它的项目的规则约束；收录标准和引用规则在 `CLAUDE.md`。改 skill 后先跑它在 `evals/` 下的评测，变差的改动撤回。
+收录标准、状态标识和引用规则在 `CLAUDE.md`。
 
 检查：`claude plugin validate .`；`python3 stubs/make_stub.py --check`（每个 skill 都有 stub 且和真 skill 一致）。
-
-## 致谢
-
-`blind-spots` 的思路参考了 [unknown-unknowns](https://github.com/yangkaiwen2002/unknown-unknowns)（MIT，David Yang）。
