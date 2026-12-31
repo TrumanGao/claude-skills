@@ -48,13 +48,13 @@ Collect widely, report narrowly. Keep a candidate only if all are true:
 3. **Missing it has a real cost**: money, health, legal status, a right, a relationship, or a window that does not reopen.
 4. **There is something to do**, now or on a known date.
 
-If you cannot tell whether an item applies and the cost would be high, keep it and say what would settle it. Drop the rest without listing them. There is no target number: report as many as pass, including none.
+If you cannot tell whether an item applies and the cost would be high, keep it and say what would settle it. Drop the rest. There is no target number: report as many as pass, including none.
 
 ## 4. Verify what carries weight
 
 For every item kept, check the facts it rests on: the user's own documents for their situation, official sources for rules, dates, fees and thresholds. Say which it is. A search summary is a lead, not a source; open the page. Do not put personal details into searches. What could not be verified is marked as such, with who can confirm it.
 
-Verification often kills a candidate. Drop it then; do not report it as a softened warning.
+Verification often kills a candidate. Drop it then; it goes in the ruled-out list of the report, not among the findings as a softened warning.
 
 ## 5. Report
 
@@ -64,6 +64,8 @@ Order by what is hardest to undo, then by how soon the window closes. For each i
 - why it applies to this user, and what happens if missed
 - what to do, by when, with the exact place, number or wording
 - the source
+
+End with **Checked and ruled out**: each candidate that took real research and was dropped, one line each, with what was dropped and why it does not apply or does not matter here, and what would make it apply again if that could happen. The work is done, and the user can catch a wrong exclusion. Leave out candidates dropped at a glance; omit the section if there are none.
 
 Say in one line what the check covered and what it could not see. If the environment keeps a record of pending work and its rules allow, record the items there.
 
