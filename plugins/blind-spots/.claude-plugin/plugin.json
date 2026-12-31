@@ -1,0 +1,5 @@
+{
+  "name": "blind-spots",
+  "version": "0.1.0",
+  "description": "Finds what the user has not mentioned but would lose by missing, using their own situation, their material and the web, and reports only what matters to them."
+}

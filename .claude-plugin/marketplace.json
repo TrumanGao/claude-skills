@@ -13,6 +13,11 @@
       "name": "truman-session-wrapup",
       "source": "./plugins/truman-session-wrapup",
       "description": "Takes stock of the current session: core task, side tasks, shifts of focus, progress and what is left, and whether the session can end."
+    },
+    {
+      "name": "blind-spots",
+      "source": "./plugins/blind-spots",
+      "description": "Finds what the user has not mentioned but would lose by missing, using their own situation, their material and the web, and reports only what matters to them."
     }
   ]
 }
