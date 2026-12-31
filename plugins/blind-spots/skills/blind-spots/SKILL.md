@@ -31,7 +31,7 @@ Read the checklist in `references/` for every domain the situation touches. Chec
 
 - **What ends, and what starts?** At each change of status or place: what lapses, what must overlap, what duty begins without anyone announcing it?
 - **Who has not been told?** Which parties still act on the old address, insurer, employer, account or plan?
-- **What has to come first?** Queues, approvals, notice periods; things impossible after access, coverage or presence ends.
+- **What has to come first?** Queues, approvals, things impossible after access, coverage or presence ends. A notice period or a waiting time is its own item with its own start date, earlier than the event it serves: read every contract in play for one, and leave margin where the wait is an estimate.
 - **What does the signed text say?** Read the clauses that bind the next step, and compare them with what the user plans or is about to declare.
 - **Which plan rests on an unchecked belief?** Look at recorded plans too: wrong date, wrong party, superseded fact.
 - **What collides?** Two plans on one day, or one plan that breaks a condition of another.
@@ -74,7 +74,7 @@ Say in one line what the check covered and what it could not see. If the environ
 A miss is an item found late, by the user or by events, that this skill should have caught. When one shows up, or a run finds something important that no checklist would have led to:
 
 1. State it as a general check: what to look at and why, without the case it came from.
-2. Put it in the checklist of its domain; create `references/<domain>.md` only when a domain has had such a finding and has no checklist. Do not write checklists in advance.
+2. Put it in the checklist of its domain; create `references/<domain>.md` when the domain has none.
 3. Merge with an existing line where possible. If the general questions in step 2 already cover it, change nothing.
 4. Show the user the wording. After they agree, edit the source repository this skill is maintained in, following its instruction files, never a copy or cache. Without write access, give them the text.
 

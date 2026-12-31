@@ -1,4 +1,4 @@
-# Healthcare and health insurance
+# Healthcare
 
 Checks, not findings: look each one up for this user, then filter as in step 3.
 
