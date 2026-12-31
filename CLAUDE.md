@@ -17,6 +17,14 @@
 - 离开某个项目的目录结构就不能用的 skill，留在那个项目里，不收进来。
 - 某次任务临时定的范围和条件不写进 skill。
 
+## 状态标识
+
+没有标识的就是可用。状态由仓库主人定，用词取自 repostatus.org，弃用用 deprecated：
+
+- `wip`：半成品，还没有稳定可用的版本。`suspended`：没做完、暂停了。`unsupported`：能用，不再维护。`deprecated`：弃用，写明用什么替代。
+- 标在这几处：`SKILL.md` 描述最前面（如 `[WIP - unfinished, do not use]`）；frontmatter 的 `metadata.status`；正文标题下的 `> [!WARNING]`，写明状态和遇到时怎么做；`plugin.json`、`marketplace.json` 的描述最前面；它的评测 README 开头。名字不改。标完重新生成 stub 并同步到项目。
+- `wip`、`suspended`、`deprecated` 的 skill 不运行（用户知道状态后仍要用的除外），也不拿来当写别的 skill 或评测的参考。
+
 ## 在项目里引用
 
 - 项目里只放占位文件（stub）：`python3 stubs/make_stub.py <名字>` 生成 `stubs/<名字>/SKILL.md`，原样复制到项目的 `.claude/skills/<名字>/SKILL.md`。不复制 skill 正文，不在项目里改；项目自己的触发条件和补充要求写在项目的规则文件里。

@@ -1,5 +1,8 @@
 # context-governance 评测
 
+> [!WARNING]
+> **状态：WIP（半成品）。** 这个 skill 还没有稳定可用的版本，这套评测也没定型，不要拿来当别的 skill 的评测参考。
+
 依据 Anthropic《Skill authoring best practices》「Build evaluations first」：先找出不用 skill 时的缺陷，至少 3 个场景，测不加载 skill 的基线，再和加载 skill 的对比。
 
 ## 测试材料

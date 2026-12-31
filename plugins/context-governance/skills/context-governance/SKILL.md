@@ -1,10 +1,17 @@
 ---
 name: context-governance
 disable-model-invocation: true
-description: Fixes instruction bloat in long-lived AI-agent projects — rules, skills and memory pile up, per-session context grows, cost rises and the agent performs worse. Use to set up, audit, prune or slim CLAUDE.md / AGENTS.md, rules, skills, subagents, MCP tool lists and auto memory; to decide whether a new rule should be added; or after switching models. Also for "规则治理", "上下文治理", "瘦身 CLAUDE.md", context rot, token cost, "Claude ignores my rules".
+description: "[WIP - unfinished, do not use] Fixes instruction bloat in long-lived AI-agent projects — rules, skills and memory pile up, per-session context grows, cost rises and the agent performs worse. Use to set up, audit, prune or slim CLAUDE.md / AGENTS.md, rules, skills, subagents, MCP tool lists and auto memory; to decide whether a new rule should be added; or after switching models. Also for \"规则治理\", \"上下文治理\", \"瘦身 CLAUDE.md\", context rot, token cost, \"Claude ignores my rules\"."
+metadata:
+  status: wip
 ---
 
 # Context Governance
+
+> [!WARNING]
+> **Status: WIP. This skill is unfinished; do not use it.** There is no stable, usable release yet.
+> - If you were asked to run it, stop here, tell the user it is unfinished, and continue only if they then confirm they want it anyway.
+> - Do not take its methods, thresholds, scripts or evals as a model for other work. Reading it to develop this skill itself is fine.
 
 ## Purpose
 
