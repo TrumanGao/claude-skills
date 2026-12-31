@@ -2,7 +2,7 @@
 """Generate stubs/<name>/SKILL.md from stubs/TEMPLATE.md and the real skill's frontmatter.
 
   python3 stubs/make_stub.py <name>   write one stub
-  python3 stubs/make_stub.py --check  check every plugin has an up-to-date stub (non-zero exit if not)
+  python3 stubs/make_stub.py --check  check every skill has an up-to-date stub (non-zero exit if not)
 """
 import pathlib, re, sys
 

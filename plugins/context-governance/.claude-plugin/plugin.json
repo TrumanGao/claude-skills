@@ -1,5 +1,0 @@
-{
-  "name": "context-governance",
-  "version": "0.1.0",
-  "description": "[WIP - unfinished, do not use] Governs the instruction surface of long-lived AI-agent projects (CLAUDE.md, rules, skills, memory) so context stays lean without losing behavior or project knowledge."
-}

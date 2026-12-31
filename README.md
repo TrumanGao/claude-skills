@@ -1,13 +1,12 @@
 # truman-skills
 
-个人 skill 源仓库，按 Claude Code 插件市场（plugin marketplace）的结构组织，参照 anthropics/skills。
+个人 skill 源仓库。
 
 ## 结构
 
-- `.claude-plugin/marketplace.json`：市场清单，名字 `truman-skills`。
 - `stubs/`：各项目装的占位引用，`TEMPLATE.md` 是格式，`make_stub.py` 生成和检查。
-- `plugins/<名字>/`：一个插件。`.claude-plugin/plugin.json` 是插件清单，`skills/<名字>/` 是分发出去的 skill 本体。
-- `evals/<名字>/`：这个 skill 的评测用例和结果。只用于维护，不在 `plugins/` 里，不随插件分发。
+- `plugins/<名字>/skills/<名字>/`：skill 本体。
+- `evals/<名字>/`：这个 skill 的评测用例和结果。只用于维护，不在 `plugins/` 里。
 
 ## 安装到项目
 
@@ -18,10 +17,10 @@
 
 stub 由 `stubs/make_stub.py` 按 `stubs/TEMPLATE.md` 生成：名字、描述和 `disable-model-invocation` 照抄真 skill，正文是固定的三步（拉取本仓到 `~/.cache/truman-skills`、读真 skill 照做、拉不到就停）和一句"要改到本仓改、先读 `CLAUDE.md`"。新增 skill 或改了 skill 的描述后跑 `python3 stubs/make_stub.py <名字>` 重新生成，再把新 stub 复制到装了它的项目。
 
-不用的方式：插件安装（`/plugin marketplace add`）实测云端新会话不会按项目设置自动安装；复制整个 skill 目录不会更新。
+不用的方式：做成插件安装，实测云端新会话不会按项目设置自动安装；复制整个 skill 目录不会更新。
 
 ## 维护
 
 收录标准、状态标识和引用规则在 `CLAUDE.md`。
 
-检查：`claude plugin validate .`；`python3 stubs/make_stub.py --check`（每个 skill 都有 stub 且和真 skill 一致）。
+检查：`python3 stubs/make_stub.py --check`（每个 skill 都有 stub 且和真 skill 一致）。

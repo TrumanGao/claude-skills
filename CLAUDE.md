@@ -2,7 +2,7 @@
 
 仓库主人自己的 skill 源仓库，结构见 `README.md`。
 
-- 改完跑 `claude plugin validate .` 和 `python3 stubs/make_stub.py --check`。
+- 改完跑 `python3 stubs/make_stub.py --check`。
 - 直接提交到 `main` 并推送：各项目的占位文件只拉 `main`，不在 `main` 上的改动不生效。
 
 ## 收录标准
@@ -18,7 +18,7 @@
 没有标识的就是可用。状态由仓库主人定，用词取自 repostatus.org，弃用用 deprecated：
 
 - `wip`：半成品，还没有稳定可用的版本。`suspended`：没做完、暂停了。`unsupported`：能用，不再维护。`deprecated`：弃用，写明用什么替代。
-- 标在这几处：`SKILL.md` 描述最前面（如 `[WIP - unfinished, do not use]`）；frontmatter 的 `metadata.status`；正文标题下的 `> [!WARNING]`，写明状态和遇到时怎么做；`plugin.json`、`marketplace.json` 的描述最前面；它的评测 README 开头。名字不改。标完重新生成 stub 并同步到项目。
+- 标在这几处：`SKILL.md` 描述最前面（如 `[WIP - unfinished, do not use]`）；frontmatter 的 `metadata.status`；正文标题下的 `> [!WARNING]`，写明状态和遇到时怎么做；它的评测 README 开头。名字不改。标完重新生成 stub 并同步到项目。
 - `wip`、`suspended`、`deprecated` 的 skill 不运行（用户知道状态后仍要用的除外），也不拿来当写别的 skill 或评测的参考。
 
 ## 在项目里引用
