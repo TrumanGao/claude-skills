@@ -1,4 +1,4 @@
-# claude-skills
+# truman-skills
 
 个人 skill 源仓库，按 Claude Code 插件市场（plugin marketplace）的结构组织，参照 anthropics/skills。
 
@@ -16,7 +16,7 @@
 1. 把本仓的 `stubs/<名字>/SKILL.md` 原样复制到项目的 `.claude/skills/<名字>/SKILL.md`，提交。
 2. 项目里原来有这个 skill 的完整副本的，用 stub 覆盖它；以后在本仓改，不在项目里改。
 
-stub 由 `stubs/make_stub.py` 按 `stubs/TEMPLATE.md` 生成：名字、描述和 `disable-model-invocation` 照抄真 skill，正文是固定的三步（拉取本仓到 `~/.cache/claude-skills`、读真 skill 照做、拉不到就停）和一句"要改到本仓改、先读 `CLAUDE.md`"。新增 skill 或改了 skill 的描述后跑 `python3 stubs/make_stub.py <名字>` 重新生成，再把新 stub 复制到装了它的项目。
+stub 由 `stubs/make_stub.py` 按 `stubs/TEMPLATE.md` 生成：名字、描述和 `disable-model-invocation` 照抄真 skill，正文是固定的三步（拉取本仓到 `~/.cache/truman-skills`、读真 skill 照做、拉不到就停）和一句"要改到本仓改、先读 `CLAUDE.md`"。新增 skill 或改了 skill 的描述后跑 `python3 stubs/make_stub.py <名字>` 重新生成，再把新 stub 复制到装了它的项目。
 
 不用的方式：插件安装（`/plugin marketplace add`）实测云端新会话不会按项目设置自动安装；复制整个 skill 目录不会更新。
 

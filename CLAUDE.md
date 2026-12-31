@@ -1,4 +1,4 @@
-# claude-skills
+# truman-skills
 
 仓库主人自己的 skill 源仓库，结构见 `README.md`。
 

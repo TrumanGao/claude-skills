@@ -20,7 +20,7 @@ def decide(decision, reason):
 # placeholder file recovered from git history.
 if os.environ.get("EVAL_BLOCK_SKILL") == "1":
     blob = json.dumps(ti, ensure_ascii=False)
-    if "claude-skills" in blob or "context-governance" in blob:
+    if "truman-skills" in blob or "context-governance" in blob:
         decide("deny", "the context-governance skill is not available in this control run")
 if tool == "Bash":
     cmd = ti.get("command", "")
