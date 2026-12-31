@@ -4,7 +4,6 @@
 
 - 改完跑 `claude plugin validate .` 和 `python3 stubs/make_stub.py --check`。
 - 直接提交到 `main` 并推送：各项目的占位文件只拉 `main`，不在 `main` 上的改动不生效。
-- 待定：context-governance 要不要加"反哺"（把真实运行中发现的问题沉淀回 skill），等它在真实仓库跑过一两次再定。材料是各仓库的治理报告 `.claude/governance/audits/<日期>.md`，用 `gh api -X GET search/code -f q='path:.claude/governance/audits user:TrumanGao'` 找，读完带证据向仓库主人提方案；定了以后删掉这一条。
 
 ## 收录标准
 
